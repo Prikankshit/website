@@ -286,12 +286,26 @@ h1 {
     transition: all 0.2s;
     position: relative;
     box-shadow: 6px 6px 0px var(--midnight-blue);
-    cursor: pointer !important;
 }
 
-.project-card:hover {
+/* Only cards that open a case study look and act clickable */
+.project-card:has(.stretched-link) {
+    cursor: pointer;
+}
+
+.project-card:has(.stretched-link):hover,
+.project-card:has(.stretched-link:focus-visible) {
     transform: translate(-4px, -4px);
     box-shadow: 10px 10px 0px var(--dark-orange);
+}
+
+.card-cta {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--dark-orange);
 }
 
 .project-card .icon {
@@ -615,7 +629,7 @@ footer {
         box-shadow: 3px 3px 0px var(--midnight-blue);
     }
 
-    .project-card:hover {
+    .project-card:has(.stretched-link):hover {
         transform: none;
         box-shadow: 3px 3px 0px var(--dark-orange);
     }
